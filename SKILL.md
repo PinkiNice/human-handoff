@@ -27,12 +27,22 @@ Rules: only show evidence you actually produced; label inferences. No external C
 - **Logs/test output**: `<pre>` with the command and only the relevant lines.
 
 ## Links (always full path, clickable, opens in a browser)
-Get the absolute path, then:
-- WSL (`$WSL_DISTRO_NAME` set): `file://wsl.localhost/$WSL_DISTRO_NAME/<abs path without leading />`
+Get the absolute path (`realpath`), then:
+- WSL (`$WSL_DISTRO_NAME` set): print **both** forms, each on its own line:
+  - `file://wsl.localhost/$WSL_DISTRO_NAME/<abs path without leading />`
+  - `\\wsl.localhost\$WSL_DISTRO_NAME\<abs path with backslashes>` (UNC; pastes into Explorer or the browser bar)
+
+  Example for `/home/me/repo/handoffs/2026-11-26-x/index.html` on distro `Ubuntu`:
+  ```
+  file://wsl.localhost/Ubuntu/home/me/repo/handoffs/2026-11-26-x/index.html
+  \\wsl.localhost\Ubuntu\home\me\repo\handoffs\2026-11-26-x\index.html
+  ```
 - Linux/macOS: `file://<abs path>`
 - Windows: `file:///C:/<path with forward slashes>`
 
-Use the same form for file links inside the page.
+Never print a bare relative path, `/home/...` path, or `file:///home/...` on WSL: Windows cannot open them. Expand `$WSL_DISTRO_NAME` to its real value; never leave the variable in output. Use the `file://` form for file links inside the page.
 
 ## Verify, then reply
-If a browser tool is available, open the page and check that images load, there are no console errors, and copying works. Reply with the clickable link on its own line and a 2–4 line summary of what the page covers.
+If a browser tool is available, open the page and check that images load, there are no console errors, and copying works.
+
+The reply MUST always contain the clickable link, even on later rounds or when the page only changed slightly. Put it first, on its own line, outside code blocks so it stays clickable (on WSL: both lines above). Then a 2–4 line summary of what the page covers.
