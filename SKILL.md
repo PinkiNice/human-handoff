@@ -29,18 +29,18 @@ Rules: only show evidence you actually produced; label inferences. No external C
 ## Links (always full path, clickable, opens in a browser)
 Get the absolute path (`realpath`), then:
 - WSL (`$WSL_DISTRO_NAME` set): print **both** forms, each on its own line:
-  - `file://wsl.localhost/$WSL_DISTRO_NAME/<abs path without leading />`
+  - `file://///wsl.localhost/$WSL_DISTRO_NAME/<abs path without leading />` (exactly five slashes after `file:`; the browser-openable form)
   - `\\wsl.localhost\$WSL_DISTRO_NAME\<abs path with backslashes>` (UNC; pastes into Explorer or the browser bar)
 
   Example for `/home/me/repo/handoffs/2026-11-26-x/index.html` on distro `Ubuntu`:
   ```
-  file://wsl.localhost/Ubuntu/home/me/repo/handoffs/2026-11-26-x/index.html
+  file://///wsl.localhost/Ubuntu/home/me/repo/handoffs/2026-11-26-x/index.html
   \\wsl.localhost\Ubuntu\home\me\repo\handoffs\2026-11-26-x\index.html
   ```
 - Linux/macOS: `file://<abs path>`
 - Windows: `file:///C:/<path with forward slashes>`
 
-Never print a bare relative path, `/home/...` path, or `file:///home/...` on WSL: Windows cannot open them. Expand `$WSL_DISTRO_NAME` to its real value; never leave the variable in output. Use the `file://` form for file links inside the page.
+Never print a bare relative path, `/home/...` path, `file:///home/...`, or `file://wsl.localhost/...` (two slashes) on WSL: Windows browsers cannot open them. Expand `$WSL_DISTRO_NAME` to its real value; never leave the variable in output. Use the `file://///wsl.localhost/...` form for file links inside the page.
 
 ## Verify, then reply
 If a browser tool is available, open the page and check that images load, there are no console errors, and copying works.
